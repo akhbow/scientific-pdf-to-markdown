@@ -1,0 +1,5 @@
+pymupdf>=2.1
+pymupdf4llm>=2.1
+marker-pdf>=1.10.2
+torch>=2.0.0
+Pillow>=9.0.0

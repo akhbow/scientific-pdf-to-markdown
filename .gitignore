@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.part
+*.old
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PDF files & Conversion Artifacts
+*.pdf
+*_images/
+**/*_images/
+markdown_papers/
+output/
+test_*/
+tmp/
