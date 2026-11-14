@@ -20,12 +20,16 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import re
 import shutil
 import sys
 import time
 from pathlib import Path
 from urllib.parse import quote
+
+# Must be set before torch initialises CUDA; reduces fragmentation OOMs on 8GB GPUs.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 log = logging.getLogger("pdf_to_markdown")
 
@@ -142,7 +146,11 @@ def _marker_converter():
         log.info("Loading marker models (first use only)...")
         _MARKER_CONVERTER = PdfConverter(
             artifact_dict=create_model_dict(),
-            config={"output_format": "markdown", "paginate_output": False},
+            config={
+                "output_format": "markdown",
+                "paginate_output": False,
+                "recognition_batch_size": 16,  # smaller batches avoid CUDA OOM on 8GB GPUs
+            },
         )
     return _MARKER_CONVERTER
 
@@ -205,6 +213,15 @@ def _commit(part_md: Path, md_path: Path, part_img: Path, img_dir: Path, old_img
     _discard(old_img)
 
 
+def _release_vram() -> None:
+    try:
+        torch = sys.modules.get('torch')  # only loaded if marker was used
+        if torch is not None and torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def process(pdf: Path, out_dir: Path, engine: str, deep: bool, overwrite: bool) -> str:
     """Return one of: 'done', 'skipped'. Raises on failure.
 
@@ -230,6 +247,8 @@ def process(pdf: Path, out_dir: Path, engine: str, deep: bool, overwrite: bool) 
         _discard(part_md)
         _discard(part_img)
         raise
+    finally:
+        _release_vram()
     n_img = len(list(img_dir.iterdir())) if img_dir.exists() else 0
     log.info("OK  %s [%s] -> %s (%d chars, %d images)", pdf.name, used, md_path.name, len(md), n_img)
     return "done"
