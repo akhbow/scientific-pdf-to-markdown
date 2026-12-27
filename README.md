@@ -1,5 +1,7 @@
 # Scientific PDF to Markdown Converter (`scientific-pdf-to-markdown`)
 
+[![Dr. Dwi Wahyu Prabowo | Fasilkom UNDA](https://img.shields.io/badge/Dr._Dwi_Wahyu_Prabowo-Fasilkom_UNDA-0B2A4A?labelColor=A31F34)](https://bowo.staff.unda.ac.id)
+
 A production-grade Python tool designed to convert academic research papers (PDF) into high-fidelity Markdown (`.md`) without losing technical information. It reconstructs mathematical equations into pure LaTeX (`$...$` and `$$...$$`), recovers native Markdown tables, and extracts figures/plots with automatic caption detection and relative markdown linking.
 
 Built for researchers, academic literature reviews, Obsidian vaults, and AI/LLM ingestion pipelines (RAG, agentic research).
