@@ -2,26 +2,23 @@
 
 [![Dr. Dwi Wahyu Prabowo, S.Si., M.Eng. | Fasilkom UNDA](https://img.shields.io/badge/Dr._Dwi_Wahyu_Prabowo%2C_S.Si.%2C_M.Eng.-Fasilkom_UNDA-0B2A4A?labelColor=A31F34)](https://bowo.staff.unda.ac.id) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-A production-grade Python tool designed to convert academic research papers (PDF) into high-fidelity Markdown (`.md`) without losing technical information. It reconstructs mathematical equations into pure LaTeX (`$...$` and `$$...$$`), recovers native Markdown tables, and extracts figures/plots with automatic caption detection and relative markdown linking.
+This Python tool converts research papers from PDF to Markdown (`.md`).
 
-Built for researchers, academic literature reviews, Obsidian vaults, and AI/LLM ingestion pipelines (RAG, agentic research).
+Use the output in literature reviews, Obsidian vaults, or AI/LLM ingestion pipelines for RAG and agentic research.
 
 ---
 
 ## Key Features
 
-- **Mathematical Formula Reconstruction (LaTeX)**: Converts complex math equations into clean, formal LaTeX syntax (`$$...$$` display blocks and `$...$` inline math) that render natively in Obsidian (MathJax/KaTeX), VS Code, and GitHub.
-- **Dual-Engine Architecture**:
-  - **`marker` (Deep Learning Scientific Mode)**: Powered by `marker-pdf` + Surya OCR + Texify2 on CUDA GPU. Accurately parses 2-column layouts, deep mathematical equations, and complex tables.
-  - **`pymupdf` (Fast / Triage Mode)**: Powered by `pymupdf4llm`. Lightweight and fast (~10–15s per paper) for bulk corpus ingestion.
-  - **`auto` Mode**: Uses fast extraction by default and alerts or escalates when scanned PDFs are detected.
-- **High-Resolution Figure Extraction**:
-  - Automatically extracts research diagrams, architecture schemes, spectrograms, and plots into a sibling assets directory (`<paper_stem>_images/`).
-  - Matches nearest figure captions (`FIGURE 1.`, `Fig. 2:`) as image alt-text.
-  - URL-safe percent-encoding for seamless CommonMark rendering.
-- **Publisher Noise Filtering**: Filters out repetitive header logos (e.g., IEEE Access banners) and running page footers.
-- **Atomic Staging Safety (`.part`)**: Writes images and markdown into temporary staging files before swapping. An interrupted conversion or out-of-memory error will never corrupt previously good conversions.
-- **Batch Processing with Auto-Resume**: Skips already-converted papers automatically. Re-running a batch command safely continues where it left off.
+The converter writes equations as inline (`$...$`) or display (`$$...$$`) LaTeX for Obsidian (MathJax/KaTeX), VS Code, and GitHub. It writes tables in Markdown and filters out repeated header logos (such as IEEE Access banners) and running page footers.
+
+- `marker` uses `marker-pdf`, Surya OCR, and Texify2 on a CUDA GPU to parse two-column layouts, equations, and complex tables.
+- `pymupdf` uses `pymupdf4llm` for bulk conversion (~10-15 seconds per paper).
+- `auto` tries fast extraction first and switches to `marker` when it detects a scanned PDF.
+
+The converter extracts high-resolution figures, including diagrams, architecture schemes, spectrograms, and plots, to `<paper_stem>_images/`. It uses nearby captions such as `FIGURE 1.` or `Fig. 2:` for image alt text and percent-encodes relative image paths for CommonMark.
+
+The converter stages Markdown and images in temporary `.part` paths before replacing existing output. Interruptions or out-of-memory errors during conversion leave previous conversions intact. Re-running a batch skips papers that already have Markdown output.
 
 ---
 
@@ -96,16 +93,13 @@ Inside `Paper_2024_Example_Title.md`, images are embedded directly:
 ## Benchmark Example
 
 Tested on *Farokhah et al. (IEEE Access 2023, 14 pages)*:
-- **Math Equations**: 5/5 formulas reconstructed as pure LaTeX (`STFT`, `Accuracy`, `Precision`, `Recall`, `F1-Score`).
-- **Tables**: 13 tables reconstructed into native Markdown tables.
-- **Figures**: 22 scientific figures extracted with caption matching.
-- **Execution Time**: ~64s on NVIDIA GeForce RTX 3070.
+The converter reconstructed 5/5 formulas as LaTeX (`STFT`, `Accuracy`, `Precision`, `Recall`, `F1-Score`), recovered 13 Markdown tables, and extracted 22 figures with caption matching. The run took ~64 seconds on an NVIDIA GeForce RTX 3070.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Author
 
