@@ -84,7 +84,7 @@ Inside `Paper_2024_Example_Title.md`, images are embedded directly:
 | :--- | :--- | :--- |
 | `-i`, `--input` | Path to a single PDF file or directory containing PDFs | *(Required)* |
 | `-o`, `--output` | Output directory for markdown files and image folders | `./markdown_papers` |
-| `-e`, `--engine` | Engine choice: `auto`, `pymupdf`, `marker` | `auto` |
+| `-e`, `--engine` | Engine choice: `auto`, `pymupdf`, `marker` | `pymupdf` |
 | `--deep` | When `--engine auto` is used, force deep marker parsing | `False` |
 | `--overwrite` | Force re-conversion of papers even if `.md` exists | `False` |
 
